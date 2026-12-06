@@ -1,86 +1,122 @@
-# GeoConfess: Web-GIS Based Spatio-Temporal Campus Social Network
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-2ea44f?style=for-the-badge&logo=vercel)](https://full-stack-web-gis-geoconfess.vercel.app)
+# GeoConfess
 
-![Project Status](https://img.shields.io/badge/Status-Active-success)
-![License](https://img.shields.io/badge/License-MIT-blue)
-![Tech Stack](https://img.shields.io/badge/Stack-FullStack-orange)
+### WebGIS-Based Spatio-Temporal Campus Social Network
 
-## 📌 Abstract
-**GeoConfess** is a real-time, location-based Web-GIS application designed to facilitate spatial interaction within university campuses. Utilizing **Serverless Architecture** and **NoSQL** database technologies, the project enables users to share geotagged content anonymously or via authentication. The system visualizes data density using heatmaps and provides spatial filtering capabilities across major university hubs in Ankara, Istanbul, and Izmir.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://full-stack-web-gis-geoconfess.vercel.app/)
+![Status](https://img.shields.io/badge/Status-Academic_Prototype-blue?style=flat-square)
 
-This project serves as a proof-of-concept for modern **Volunteered Geographic Information (VGI)** systems, demonstrating the integration of spatial queries with real-time web technologies.
+## Overview
 
-## 🚀 Key Features
+GeoConfess is a location-based WebGIS application developed
+during my Geomatics Engineering studies at Hacettepe University.
 
-### 1. Spatial Visualization & GIS Integration
-* **Dynamic Mapping:** Built on **Leaflet.js**, offering interactive map manipulation.
-* **Heatmap Layers:** Real-time spatial clustering and density visualization of user activities using `leaflet.heat`.
-* **Radar UI:** Custom CSS animations (Pulse Effect) for visualizing active campus nodes instead of static markers.
-* **Geolocation API:** Integrated `navigator.geolocation` for precise user positioning and "Fly-to-Location" functionality.
+The project explores Volunteered Geographic Information (VGI)
+through a campus-oriented social networking platform,
+integrating geotagged content, interactive mapping,
+real-time database updates and spatial visualization.
 
-### 2. Data Management & Backend
-* **Real-time Data Stream:** Powered by **Google Firebase Firestore** for synchronous data updates across all connected clients.
-* **Spatial Queries:** Data filtering based on attribute types (Love, Complaint, Confession) and spatial extents (Cities/Campuses).
-* **Role-Based Access Control (RBAC):**
-    * *Guest:* Read-only / Write access.
-    * *User:* Read / Write / Delete own data.
-    * *Admin:* Full system control and moderation capabilities.
+## Key Features
 
-### 3. User Experience (UX)
-* **Responsive Design:** Mobile-first approach compatible with all modern viewports.
-* **Dark Mode Interface:** Optimized for visual comfort and map data contrast.
-* **Distance Calculation:** Automatic Haversine calculation to display distance between the user and the event content.
+### Geospatial Functionality
 
-## 🛠️ Technology Stack
+- Interactive mapping using Leaflet.js
+- Spatial density visualization using heatmaps
+- Browser-based geolocation
+- Animated campus markers
+- City and campus-based filtering
+- Distance calculation using the Haversine formula
 
-| Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend** | HTML5, CSS3, JavaScript (ES6+) | Core application logic and UI. |
-| **Mapping Engine** | Leaflet.js | Open-source JavaScript library for interactive maps. |
-| **Backend / DB** | Firebase Firestore | NoSQL cloud database for storing geotagged JSON data. |
-| **Auth** | Firebase Auth | Google OAuth 2.0 & Anonymous Login handling. |
-| **Deployment** | Vercel | CI/CD pipeline and static hosting. |
+### Data Management
 
-## 📐 System Architecture
+- Real-time data updates through Firebase Firestore
+- Geotagged user-generated content
+- Attribute-based content filtering
+- Google and anonymous authentication
+- Content ownership and moderation controls
 
-The application follows a **Serverless** model, eliminating the need for traditional backend maintenance.
+### User Interface
 
-1.  **Client Layer:** The browser executes JS to render the map and UI.
-2.  **Logic Layer:** Geolocation data is captured and processed client-side.
-3.  **Data Layer:** Firestore handles `onSnapshot` listeners to push changes instantly to connected clients without manual refreshing (WebSocket-like behavior).
+- Dark-mode interface
+- Responsive web design
+- Interactive campus navigation
+- Location-based content discovery
 
-## 📍 Study Areas (Data Coverage)
-The spatial database currently includes geodetic coordinates for major campuses in:
-* **Ankara:** Hacettepe (Beytepe), METU, Bilkent, Ankara University.
-* **Istanbul:** ITU, Bogazici, Yildiz Technical University.
-* **Izmir:** Ege University, DEU, IYTE.
+## Technology Stack
 
-## 📦 Installation & Setup
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Mapping | Leaflet.js |
+| Density Visualization | Leaflet.heat |
+| Database | Firebase Firestore |
+| Authentication | Firebase Authentication |
+| Deployment | Vercel |
+| Spatial Methods | Geolocation, Haversine distance |
 
-To run this project locally:
+## System Architecture
 
-1.  **Clone the repository**
-    ```bash
-    git clone [https://github.com/mustafabtw/geoconfess-final.git](https://github.com/mustafabtw/geoconfess-final.git)
-    cd geoconfess-final
-    ```
+```mermaid
+flowchart TD
+    A[Web Browser] --> B[Application Logic]
+    B --> C[Leaflet Map]
+    B --> D[Geolocation API]
+    B --> E[Firebase Authentication]
+    B <--> F[Cloud Firestore]
+    F --> G[Real-Time Data Updates]
+    G --> C
+    C --> H[Spatial Visualization]
+```
 
-2.  **Configuration**
-    * The project uses Firebase. Ensure you have your `firebaseConfig` object in `script.js`.
+The application uses a serverless architecture with
+client-side spatial processing and managed cloud services
+for authentication and data storage.
 
-3.  **Run**
-    * Since it is a static web application, you can use any local server (e.g., Live Server for VS Code) or simply open `index.html` in a browser.
+## Geographic Coverage
 
-## 🔮 Future Roadmap
-* [ ] **Geofencing:** Restricting posting capabilities to strictly within campus boundaries using Polygon analysis.
-* [ ] **Spatial Statistics:** Implementing Moran's I or Getis-Ord Gi* for analyzing sentiment clusters.
-* [ ] **3D Visualization:** Migrating to Mapbox GL JS for 3D building integration.
+The project includes selected university campuses in:
 
-## 👨‍💻 Author
+- Ankara
+- Istanbul
+- Izmir
+
+## Local Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mustafabtw/full-stack-web-gis-geoconfess.git
+cd full-stack-web-gis-geoconfess
+```
+
+Configure a Firebase project with Firestore and
+Authentication enabled.
+
+Update the Firebase configuration in `script.js`.
+
+Serve the application using a local development server,
+such as Live Server for VS Code.
+
+Configure appropriate Firestore security rules before
+enabling public database access.
+
+## Future Development
+
+- Campus polygon-based geofencing
+- Spatial autocorrelation analysis
+- Moran's I and Getis-Ord Gi* statistics
+- 3D campus visualization
+- Improved privacy and moderation controls
+
+## Project Status
+
+Academic proof of concept exploring the integration
+of WebGIS, VGI and real-time cloud technologies.
+
+## Author
+
 **Mustafa Baran**
-*Final Year Engineering Student*
-*Department of Geomatics Engineering, Hacettepe University*
 
----
-*Note: This project is developed for academic purposes.*
+Geomatics Engineer | Hacettepe University
+
+[LinkedIn](https://www.linkedin.com/in/mustafa-baran-85a4a5224)
