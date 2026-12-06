@@ -6,6 +6,11 @@
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://full-stack-web-gis-geoconfess.vercel.app/)
 ![Status](https://img.shields.io/badge/Status-Academic_Prototype-blue?style=flat-square)
 
+> **Maintenance Notice:** The application is currently
+> undergoing a technical review due to changes in
+> third-party basemap services. Some features may
+> be temporarily unavailable.
+
 ## Overview
 
 GeoConfess is a location-based WebGIS application developed
